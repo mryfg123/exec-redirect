@@ -1,0 +1,27 @@
+# exec-redirect.sh - enable runtime shebang redirection for this shell
+#
+# Source this file from a login profile, for example:
+#
+#     . /usr/local/share/exec-redirect/exec-redirect.sh
+#
+# The library is only active in processes started after this file has been
+# sourced; already running programs are unaffected.
+
+EXEC_REDIRECT_LIB="@libdir@/libexec_redirect.so"
+
+if [ -r "$EXEC_REDIRECT_LIB" ]; then
+	case ":${LD_PRELOAD:-}:" in
+	*":$EXEC_REDIRECT_LIB:"*)
+		;;
+	*)
+		if [ -n "${LD_PRELOAD:-}" ]; then
+			LD_PRELOAD="$LD_PRELOAD:$EXEC_REDIRECT_LIB"
+		else
+			LD_PRELOAD="$EXEC_REDIRECT_LIB"
+		fi
+		export LD_PRELOAD
+		;;
+	esac
+fi
+
+unset EXEC_REDIRECT_LIB

@@ -1,0 +1,8 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+
+Name: exec-redirect
+Description: Runtime shebang redirection for prefixed Linux installations
+Version: @PACKAGE_VERSION@
+Libs: -L${libdir} -lexec_redirect

@@ -1,0 +1,47 @@
+# Build products
+*.o
+*.lo
+*.la
+*.so
+*.tar.gz
+.libs/
+.deps/
+
+# autotools generated
+aclocal.m4
+autom4te.cache/
+config.h
+config.h.in
+config.log
+config.status
+configure
+configure~
+libtool
+ltmain.sh
+stamp-h1
+ar-lib
+compile
+config.guess
+config.sub
+depcomp
+install-sh
+missing
+test-driver
+Makefile
+Makefile.in
+
+# configure output
+exec-redirect.pc
+exec-redirect.sh
+
+# test products
+tests/prefix/
+tests/.libs/
+tests/erun
+tests/test_shebang
+tests/libexec_redirect_test.la
+tests/*.log
+tests/*.trs
+
+# automake timestamp
+.dirstamp
